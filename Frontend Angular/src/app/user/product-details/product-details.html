@@ -1,0 +1,23 @@
+<div class="container mt-4" *ngIf="product; else loadingTpl">
+	<div class="row">
+		<div class="col-md-6">
+			<img [src]="product.imgURL || '/assets/placeholder.png'" class="img-fluid" alt="{{product.name}}">
+		</div>
+		<div class="col-md-6">
+			<h2>{{product.name}}</h2>
+			<p class="text-muted">{{product.category?.name || ''}}</p>
+			<h4 class="text-primary">{{product.price}} EGP</h4>
+			<p>{{product.description}}</p>
+			<div class="d-flex align-items-center gap-2">
+				<input type="number" class="form-control w-25" value="1" #qty>
+				<button class="btn btn-success" (click)="addToCart(qty.value)">أضف إلى السلة</button>
+			</div>
+		</div>
+	</div>
+</div>
+<ng-template #loadingTpl>
+	<div class="container mt-4">
+		<div *ngIf="isLoading">جاري التحميل...</div>
+		<div *ngIf="error" class="text-danger">{{error}}</div>
+	</div>
+</ng-template>

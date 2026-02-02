@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - متجر الملابس</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Fashion Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">الرئيسية</a>
+                    <a class="nav-link" href="products.html">المنتجات</a>
+                    <a class="nav-link" href="cart.html">السلة</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="mb-0">تواصل معنا</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-4">نحن هنا للإجابة على جميع أسئلتك. يرجى ملء النموذج أدناه وسنعود إليك في أقرب وقت.</p>
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">الاسم</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="phone" class="form-label">رقم الهاتف</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone">
+                                </div>
+                                <div class="col-12">
+                                    <label for="subject" class="form-label">الموضوع</label>
+                                    <select class="form-select" id="subject" name="subject" required>
+                                        <option value="">اختر الموضوع</option>
+                                        <option value="order">مشكلة في الطلب</option>
+                                        <option value="product">استفسار عن منتج</option>
+                                        <option value="shipping">مشكلة في الشحن</option>
+                                        <option value="payment">مشكلة في الدفع</option>
+                                        <option value="other">أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">الرسالة</label>
+                                    <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-4">إرسال الرسالة</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">معلومات التواصل</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <h6 class="mb-2">📍 العنوان</h6>
+                            <p class="text-muted">الرياض، المملكة العربية السعودية<br>
+                            شارع التخصصي، البرج الأزرق</p>
+                        </div>
+                        <div class="mb-4">
+                            <h6 class="mb-2">📞 الهاتف</h6>
+                            <p class="text-muted">+966 50 123 4567<br>
+                            +966 11 4567 890</p>
+                        </div>
+                        <div class="mb-4">
+                            <h6 class="mb-2">✉️ البريد الإلكتروني</h6>
+                            <p class="text-muted">info@fashionstore.com<br>
+                            support@fashionstore.com</p>
+                        </div>
+                        <div>
+                            <h6 class="mb-2">⏰ ساعات العمل</h6>
+                            <p class="text-muted">الأحد - الخميس: 9:00 - 18:00<br>
+                            الجمعة - السبت: 12:00 - 22:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">تابعنا</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex gap-2">
+                            <a href="#" class="btn btn-sm btn-primary">Facebook</a>
+                            <a href="#" class="btn btn-sm btn-primary">Twitter</a>
+                            <a href="#" class="btn btn-sm btn-primary">Instagram</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-5">
+        <p>&copy; 2024 Fashion Store. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

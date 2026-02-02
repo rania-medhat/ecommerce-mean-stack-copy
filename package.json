@@ -1,0 +1,17 @@
+{
+  "name": "ecommerce-mean-stack",
+  "version": "1.0.0",
+  "description": "E-Commerce MEAN Stack Application",
+  "main": "Backend Node.js/app.js",
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd \"Backend Node.js\" && npm start",
+    "start:frontend": "cd \"Frontend Angular\" && npm start",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd \"Backend Node.js\" && npm run build",
+    "build:frontend": "cd \"Frontend Angular\" && npm run build"
+  },
+  "keywords": ["MEAN", "MongoDB", "Express", "Angular", "Node.js", "E-Commerce"],
+  "author": "",
+  "license": "ISC"
+}

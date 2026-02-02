@@ -1,0 +1,40 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build outputs
+dist/
+build/
+/tmp
+
+# Logs
+logs/
+*.log
+lerna-debug.log
+
+# Uploads
+uploads/
+!uploads/.gitkeep
+
+# Cache
+.cache/
+.vercel/

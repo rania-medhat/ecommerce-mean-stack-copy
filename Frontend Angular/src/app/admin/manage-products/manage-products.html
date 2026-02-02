@@ -1,0 +1,62 @@
+<div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title text-center mb-0">Manage Products</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ successMessage }}
+                            <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+                        </div>
+                        <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ errorMessage }}
+                            <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+                        </div>
+                        <form (ngSubmit)="createProduct(productForm)" id="productForm" #productForm="ngForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Product Name</label>
+                                <input ngModel type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Product Description</label>
+                                <textarea ngModel type="text" class="form-control" id="description" name="description" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Product Price</label>
+                                <input ngModel type="number" class="form-control" id="price" name="price" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="stock" class="form-label">Product Stock</label>
+                                <input ngModel type="number" class="form-control" id="stock" name="stock" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="img" class="form-label">Product Image</label>
+                                <input (change)="onFileSelect($event)" type="file" class="form-control" id="img" name="img" required>
+                                <small class="text-muted">Supported formats: JPG, PNG, JPEG (Max 2MB)</small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Product Category (ID)</label>
+                                <input ngModel type="text" class="form-control" id="category" name="category" placeholder="e.g., 507f1f77bcf86cd799439011" required>
+                                <small class="text-muted">Enter MongoDB category ID</small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="season" class="form-label">Product Season</label>
+                                <select ngModel class="form-select" id="season" name="season" required>
+                                    <option value="">Select Season</option>
+                                    <option value="summer">Summer</option>
+                                    <option value="winter">Winter</option>
+                                    <option value="all">All Season</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading">
+                                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                {{ isLoading ? 'Creating...' : 'Add Product' }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

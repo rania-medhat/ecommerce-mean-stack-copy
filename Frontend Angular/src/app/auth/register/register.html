@@ -1,0 +1,40 @@
+
+<div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title text-center mb-0">إنشاء حساب جديد</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="registerForm" #registerForm="ngForm"
+                        (ngSubmit)="register(registerForm)">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">الاسم الكامل</label>
+                                <input ngModel type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">البريد الإلكتروني</label>
+                                <input ngModel type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">كلمة المرور</label>
+                                <input ngModel type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">تأكيد كلمة المرور</label>
+                                <input ngModel type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">phone</label>
+                                <input ngModel type="password" class="form-control" id="confirmPassword" name="phone" required>
+                            </div>
+                            <button  type="submit" class="btn btn-primary w-100">إنشاء حساب</button>
+                        </form>
+                        <hr class="my-4">
+                        <p class="text-center text-muted mb-0">هل لديك حساب بالفعل؟ <a routerLink="/auth/login" class="text-decoration-none">دخول</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

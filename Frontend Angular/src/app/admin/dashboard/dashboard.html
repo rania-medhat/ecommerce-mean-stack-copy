@@ -1,0 +1,144 @@
+<div class="container mt-5">
+    <h1 class="mb-5">Admin Dashboard</h1>
+
+        <!-- Stats Cards -->
+
+        <div class="row g-4 mb-5" >
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="text-muted mb-2" (click)="getReport()">Total Orders</h6>
+                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report?.overAllStat?.[0]?.totalPurchases}}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="text-muted mb-2">Products</h6>
+                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report?.overAllStat?.[0]?.totalQuantitySold || report?.overAllStat?.[0]?.totalQuntitySold}}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="text-muted mb-2">Users</h6>
+                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report?.salesByUser?.length || 0}}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="text-muted mb-2">Revenue</h6>
+                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report?.overAllStat?.[0]?.totalSalesAmount}}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Cards -->
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card product-card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">📦</div>
+                        <h5>Manage Products</h5>
+                        <p class="text-muted small">Add, edit, and remove products</p>
+                        <a routerLinkActive="active" routerLink="/admin/manage-products" class="btn btn-primary btn-sm">Go</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card product-card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">📦</div>
+                        <h5>Manage Categories</h5>
+                        <p class="text-muted small">Add, edit, and remove categories</p>
+                        <a routerLinkActive="active" routerLink="/admin/manage-categories" class="btn btn-primary btn-sm">Go</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card product-card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">📋</div>
+                        <h5>Manage Orders</h5>
+                        <p class="text-muted small">View and process orders</p>
+                        <a routerLinkActive="active" routerLink="/admin/manage-orders"class="btn btn-primary btn-sm">Go</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card product-card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">👥</div>
+                        <h5>إدارة المستخدمين</h5>
+                        <p class="text-muted small">إدارة حسابات المستخدمين</p>
+                        <a routerLinkActive="active" routerLink="/admin/manage-users" class="btn btn-primary btn-sm">الذهاب</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card product-card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">📊</div>
+                        <h5>التقارير</h5>
+                        <p class="text-muted small">عرض التقارير والإحصائيات</p>
+                        <a routerLinkActive="active" routerLink="/admin/report" class="btn btn-primary btn-sm">الذهاب</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Orders Table -->
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5 class="mb-0">آخر الطلبات</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>العميل</th>
+                            <th>الإجمالي</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-001234</td>
+                            <td>أحمد محمد</td>
+                            <td>473 ر.س</td>
+                            <td><span class="badge badge-warning">قيد المعالجة</span></td>
+                            <td>24-01-2024</td>
+                            <td><button class="btn btn-sm btn-primary">عرض</button></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-001233</td>
+                            <td>فاطمة علي</td>
+                            <td>620 ر.س</td>
+                            <td><span class="badge badge-success">تم التسليم</span></td>
+                            <td>23-01-2024</td>
+                            <td><button class="btn btn-sm btn-primary">عرض</button></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-001232</td>
+                            <td>محمد خالد</td>
+                            <td>350 ر.س</td>
+                            <td><span class="badge badge-warning">قيد الشحن</span></td>
+                            <td>22-01-2024</td>
+                            <td><button class="btn btn-sm btn-primary">عرض</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>

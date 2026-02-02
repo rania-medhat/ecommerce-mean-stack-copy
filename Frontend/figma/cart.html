@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السلة - متجر الملابس</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Fashion Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">الرئيسية</a>
+                    <a class="nav-link" href="products.html">المنتجات</a>
+                    <a class="nav-link" href="profile.html">حسابي</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="mb-4">عربة التسوق</h1>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div id="cartItems">
+                    <!-- عناصر السلة -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-2">
+                                    <div style="background: linear-gradient(135deg, #EEF2FF 0%, #F3E8FF 100%); border-radius: 8px; height: 100px; display: flex; align-items: center; justify-content: center;">
+                                        <span class="text-muted small">صورة</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="mb-2">تي شيرت أزرق</h5>
+                                    <p class="text-muted small">الحجم: M</p>
+                                    <span class="product-price">150 ر.س</span>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group">
+                                        <button class="btn btn-outline-secondary" type="button">−</button>
+                                        <input type="number" class="form-control text-center" value="1" style="max-width: 60px;">
+                                        <button class="btn btn-outline-secondary" type="button">+</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <p class="font-weight-bold">150 ر.س</p>
+                                </div>
+                                <div class="col-md-1 text-end">
+                                    <button class="btn btn-sm btn-danger">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-2">
+                                    <div style="background: linear-gradient(135deg, #EEF2FF 0%, #F3E8FF 100%); border-radius: 8px; height: 100px; display: flex; align-items: center; justify-content: center;">
+                                        <span class="text-muted small">صورة</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="mb-2">فستان أرجواني</h5>
+                                    <p class="text-muted small">الحجم: S</p>
+                                    <span class="product-price">250 ر.س</span>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group">
+                                        <button class="btn btn-outline-secondary" type="button">−</button>
+                                        <input type="number" class="form-control text-center" value="1" style="max-width: 60px;">
+                                        <button class="btn btn-outline-secondary" type="button">+</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <p class="font-weight-bold">250 ر.س</p>
+                                </div>
+                                <div class="col-md-1 text-end">
+                                    <button class="btn btn-sm btn-danger">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="card sticky-top" style="top: 100px;">
+                    <div class="card-header">
+                        <h5 class="mb-0">ملخص الطلب</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>المنتجات:</span>
+                            <span>400 ر.س</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>الشحن:</span>
+                            <span>30 ر.س</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>الضريبة:</span>
+                            <span>43 ر.س</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <h5 class="mb-0">الإجمالي:</h5>
+                            <h5 class="mb-0" id="total">473 ر.س</h5>
+                        </div>
+                        <a href="order.html" class="btn btn-primary w-100 mb-2">إكمال الشراء</a>
+                        <a href="products.html" class="btn btn-secondary w-100">متابعة التسوق</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-5">
+        <p>&copy; 2024 Fashion Store. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+            fetch(`/api/cart/${itemId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ quantity })
+            }).then(() => loadCart());
+        }
+
+        function removeItem(itemId) {
+            fetch(`/api/cart/${itemId}`, { method: 'DELETE' }).then(() => loadCart());
+        }
+
+        loadCart();
+    </script>
+</body>
+</html>
