@@ -2,8 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { NgForm } from '@angular/forms';
-import { tap, catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { tap } from 'rxjs';
 import { IProduct, IProductsRes } from '../models/product';
 
 @Injectable({
@@ -84,15 +83,7 @@ export class Product {
   }
 
   getProducts(){
-    return this._http.get<IProductsRes>(this.apiURL).pipe(
-      tap(res=>res),
-      catchError(err => {
-        if(err && err.status === 404){
-          return this._http.get<IProductsRes>(environment.API_URL + 'products/').pipe(tap(res=>res));
-        }
-        return of({ message: 'error', data: [] } as IProductsRes);
-      })
-    );
+    return this._http.get<IProductsRes>(this.apiURL);
   }
 
   getProductsByCategory(categoryId:string){
@@ -101,17 +92,6 @@ export class Product {
 
   getProductBySlug(slug:string){
     return this._http.get<IProductsRes>(this.apiURL + `slug/${slug}`);
-  }
-
-  getProductById(id:string){
-    return this._http.get<IProductsRes>(this.apiURL + id).pipe(
-      catchError(err => {
-        if(err && err.status === 404){
-          return this._http.get<IProductsRes>(environment.API_URL + `products/${id}`);
-        }
-        return of({ message: 'error', data: [] } as IProductsRes);
-      })
-    );
   }
 
   deleteProduct(id:string){

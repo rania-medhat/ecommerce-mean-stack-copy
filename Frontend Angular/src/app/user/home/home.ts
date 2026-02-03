@@ -1,28 +1,30 @@
-
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { Product } from '../../Core/services/product';
+import { Component } from '@angular/core';
+import { Category } from '../../Core/services/category';
+import { pipe } from 'rxjs';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterModule],
+  imports: [RouterLink,RouterLinkActive],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home implements OnInit {
-  featured: any[] = [];
-  isLoading = false;
+export class Home {
+  constructor(private _category:Category){}
 
-  constructor(private _product:Product){}
+    mainCategories!: any;
 
-  ngOnInit(): void{
-    this.loadFeatured();
-  }
+ngOnInit() {
+  this._category.getMainCategories().subscribe(res => {
+    this.mainCategories = res.data;
+  });
+}
 
-  loadFeatured(){
-    this.isLoading = true;
-    this._product.getProducts().subscribe({next:(res:any)=>{ this.isLoading=false; this.featured = Array.isArray(res.data)? res.data as any[] : (res.data? [res.data]:[]); }, error: ()=>{ this.isLoading=false }})
-  }
-
+getMainCategories(){
+  return this._category.getMainCategories().subscribe(res => {
+    this.mainCategories = res.data;
+    console.log(this.mainCategories);
+    
+  });
+}
 }

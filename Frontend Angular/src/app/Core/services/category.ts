@@ -34,7 +34,7 @@ export class Category {
 
     fd.append('name', categoryForm.name);
     fd.append('parent', categoryForm.parent.toString());
-    fd.append('imgURL', this.selectedFile, this.selectedFile.name);
+    fd.append('img', this.selectedFile, this.selectedFile.name);
 
     // Create a new HttpRequest with custom headers
     const options = {

@@ -12,18 +12,11 @@ export class Dashboard {
 
 constructor(private _report:Report){}
 
-report: any = { overAllStat: [], salesByUser: [], topProducts: [], monthlySales: [] };
+report!: any;
 
 ngOnInit() {
   this._report.getReport().subscribe(res => {
-    try{
-      this.report = res && res.data && res.data[0] ? res.data[0] : { overAllStat: [], salesByUser: [], topProducts: [], monthlySales: [] };
-    }catch(e){
-      this.report = { overAllStat: [], salesByUser: [], topProducts: [], monthlySales: [] };
-    }
-  }, err => {
-    console.error('Failed to load dashboard report', err);
-    this.report = { overAllStat: [], salesByUser: [], topProducts: [], monthlySales: [] };
+    this.report = res.data[0];
   });
 }
 

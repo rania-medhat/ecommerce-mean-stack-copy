@@ -1,5 +1,5 @@
 <div class="container mt-5">
-    <h1 class="mb-5">Admin Dashboard</h1>
+        <h1 class="mb-5">لوحة تحكم المسؤول</h1>
 
         <!-- Stats Cards -->
 
@@ -7,32 +7,32 @@
             <div class="col-md-6 col-lg-3">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="text-muted mb-2" (click)="getReport()">Total Orders</h6>
-                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report?.overAllStat?.[0]?.totalPurchases}}</h3>
+                        <h6 class="text-muted mb-2" (click)="getReport()">إجمالي الطلبات</h6>
+                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report.overAllStat[0]?.totalPurchases}}</h3>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="text-muted mb-2">Products</h6>
-                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report?.overAllStat?.[0]?.totalQuantitySold || report?.overAllStat?.[0]?.totalQuntitySold}}</h3>
+                        <h6 class="text-muted mb-2">المنتجات</h6>
+                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report.overAllStat[0]?.totalQuantitySold}}</h3>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="text-muted mb-2">Users</h6>
-                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report?.salesByUser?.length || 0}}</h3>
+                        <h6 class="text-muted mb-2">المستخدمين</h6>
+                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report.salesByUser.length}}</h3>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="text-muted mb-2">Revenue</h6>
-                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report?.overAllStat?.[0]?.totalSalesAmount}}</h3>
+                        <h6 class="text-muted mb-2">الإيرادات</h6>
+                        <h3 class="mb-0" style="background: linear-gradient(90deg, #5B7FFF 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{report.overAllStat[0]?.totalSalesAmount}}</h3>
                     </div>
                 </div>
             </div>
@@ -44,9 +44,9 @@
                 <div class="card product-card">
                     <div class="card-body text-center">
                         <div style="font-size: 2rem; margin-bottom: 1rem;">📦</div>
-                        <h5>Manage Products</h5>
-                        <p class="text-muted small">Add, edit, and remove products</p>
-                        <a routerLinkActive="active" routerLink="/admin/manage-products" class="btn btn-primary btn-sm">Go</a>
+                        <h5>إدارة المنتجات</h5>
+                        <p class="text-muted small">إضافة وتعديل وحذف المنتجات</p>
+                        <a routerLinkActive="active" routerLink="/admin/manage-products" class="btn btn-primary btn-sm">الذهاب</a>
                     </div>
                 </div>
             </div>
@@ -54,9 +54,9 @@
                 <div class="card product-card">
                     <div class="card-body text-center">
                         <div style="font-size: 2rem; margin-bottom: 1rem;">📦</div>
-                        <h5>Manage Categories</h5>
-                        <p class="text-muted small">Add, edit, and remove categories</p>
-                        <a routerLinkActive="active" routerLink="/admin/manage-categories" class="btn btn-primary btn-sm">Go</a>
+                        <h5>Manage Categories </h5>
+                        <p class="text-muted small">إضافة وتعديل وحذف المنتجات</p>
+                        <a routerLinkActive="active" routerLink="/admin/manage-categories" class="btn btn-primary btn-sm">الذهاب</a>
                     </div>
                 </div>
             </div>
@@ -65,9 +65,9 @@
                 <div class="card product-card">
                     <div class="card-body text-center">
                         <div style="font-size: 2rem; margin-bottom: 1rem;">📋</div>
-                        <h5>Manage Orders</h5>
-                        <p class="text-muted small">View and process orders</p>
-                        <a routerLinkActive="active" routerLink="/admin/manage-orders"class="btn btn-primary btn-sm">Go</a>
+                        <h5>إدارة الطلبات</h5>
+                        <p class="text-muted small">عرض ومعالجة الطلبات</p>
+                        <a routerLinkActive="active" routerLink="/admin/manage-orders"class="btn btn-primary btn-sm">الذهاب</a>
                     </div>
                 </div>
             </div>
