@@ -34,7 +34,7 @@ export const routes: Routes = [
     children:[
       { path:'', component: Home ,pathMatch:'full'},
       {path:'home',component:Home},
-      { path:'products', component: Products },
+      { path:'products/:id', component: Products },
       { path:'cart', component: Cart },
       { path:'checkout', component: Checkout },
       { path:'orders', component: Order },

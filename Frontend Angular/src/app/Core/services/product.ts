@@ -1,9 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { NgForm } from '@angular/forms';
 import { tap } from 'rxjs';
 import { IProduct, IProductsRes } from '../models/product';
+import { ICategoryRes } from '../models/category';
 
 @Injectable({
   providedIn: 'root',
@@ -86,13 +87,22 @@ export class Product {
     return this._http.get<IProductsRes>(this.apiURL);
   }
 
-  getProductsByCategory(categoryId:string){
-    return this._http.get<IProductsRes>(this.apiURL + `category/${categoryId}`);
+  getProductsByMainCategory(mainId:string){
+    return this._http.get<IProductsRes>(this.apiURL + `category/main/${mainId}`);
+  }
+  getProductsBySubCategory(subId:string){
+    return this._http.get<IProductsRes>(this.apiURL + `category/sub/${subId}`);
   }
 
   getProductBySlug(slug:string){
     return this._http.get<IProductsRes>(this.apiURL + `slug/${slug}`);
   }
+
+//   getBySeason(season: string, mainId: string) {
+//   return this.http.get<Product[]>(
+//     `/api/products/main/${mainId}?season=${season}`
+//   );
+// }
 
   deleteProduct(id:string){
     const token = localStorage.getItem('token');

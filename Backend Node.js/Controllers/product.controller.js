@@ -76,19 +76,60 @@ exports.createProduct=async(req,res)=>{
     }
 }
 
-exports.getProductsByCategory = async (req, res) => {
-  try {
-    const { categoryId } = req.params;
+// exports.getProductsByMainCategory = async (req, res) => {
+//   try {
+//     const { categoryId } = req.params;
 
-    const products = await Product.find({
-      category: categoryId,
-      isDeleted: false
-    }).populate('category', 'name');
+//     const products = await Product.find({
+//       category: categoryId,
+//       isDeleted: false
+//     }).populate('category', 'name');
 
-    res.status(200).json({ message: 'Products retrieved', data: products });
-  } catch(error) {
-    res.status(500).json({message:'Error fetching products', error: error.message})
-  }
+//     res.status(200).json({ message: 'Products retrieved', data: products });
+//   } catch(error) {
+//     res.status(500).json({message:'Error fetching products', error: error.message})
+//   }
+// };
+
+exports.getProductsByMainCategory = async (req, res) => {
+  const { categoryId } = req.params;
+
+  const subs = await Category.find({ parent: categoryId }).select('_id');
+
+  const subIds = subs.map(s => s._id);
+
+  const products = await Product.find({
+    category: { $in: subIds },
+    isDeleted: false
+  });
+
+  res.json({ data: products });
+};
+
+// exports.getProductsBySubCategory = async (req, res) => {
+//   try {
+//     const { categoryId } = req.params;
+
+//     const products = await Product.find({
+//       category: categoryId,
+//       isDeleted: false
+//     }).populate('category', 'name');
+
+//     res.status(200).json({ message: 'Products retrieved', data: products });
+//   } catch(error) {
+//     res.status(500).json({message:'Error fetching products', error: error.message})
+//   }
+// };
+
+exports.getProductsBySubCategory = async (req, res) => {
+  const { categoryId } = req.params;
+
+  const products = await Product.find({
+    category: categoryId,
+    isDeleted: false
+  });
+
+  res.json({ data: products });
 };
 
 exports.getProductBySlug = async (req, res) => {

@@ -2,6 +2,8 @@ const Category=require('../Models/category.model');
 
 exports.createCategory = async (req, res) => {
   const { name, parent } = req.body;
+  const imgURL = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
+
 
   //لو اليوزر بعت بيرنت يبقى ساب كاتيجوري
   if (parent) {
@@ -12,7 +14,7 @@ exports.createCategory = async (req, res) => {
     }
   }
 
-  const category = await Category.create({ name, parent ,imgURL:req.file.filename});
+  const category = await Category.create({ name, parent ,imgURL});
   res.status(201).json({ data: category });
 };
 
